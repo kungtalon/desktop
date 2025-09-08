@@ -3,6 +3,11 @@
 --index-url https://pypi.org/simple
 --extra-index-url https://download.pytorch.org/whl/cu129
 
+accelerate==1.10.1
+    # via
+    #   nunchaku
+    #   peft
+    # from https://pypi.org/simple
 aiohappyeyeballs==2.4.6
     # via aiohttp
     # from https://pypi.org/simple
@@ -59,13 +64,18 @@ cryptography==44.0.0
 deprecated==1.2.18
     # via pygithub
     # from https://pypi.org/simple
+diffusers==0.35.1
+    # via nunchaku
+    # from https://pypi.org/simple
 einops==0.8.0
     # via
     #   -r assets/ComfyUI/requirements.txt
+    #   nunchaku
     #   spandrel
     # from https://pypi.org/simple
 filelock==3.17.0
     # via
+    #   diffusers
     #   huggingface-hub
     #   torch
     #   transformers
@@ -89,9 +99,13 @@ gitpython==3.1.44
 greenlet==3.2.3
     # via sqlalchemy
     # from https://pypi.org/simple
-huggingface-hub==0.28.1
+huggingface-hub==0.34.4
     # via
     #   -r assets/ComfyUI/custom_nodes/ComfyUI-Manager/requirements.txt
+    #   accelerate
+    #   diffusers
+    #   nunchaku
+    #   peft
     #   tokenizers
     #   transformers
     # from https://pypi.org/simple
@@ -99,6 +113,9 @@ idna==3.10
     # via
     #   requests
     #   yarl
+    # from https://pypi.org/simple
+importlib-metadata==8.7.0
+    # via diffusers
     # from https://pypi.org/simple
 jinja2==3.1.5
     # via torch
@@ -140,6 +157,9 @@ networkx==3.4.2
 numpy==1.26.4
     # via
     #   -r assets/ComfyUI/requirements.txt
+    #   accelerate
+    #   diffusers
+    #   peft
     #   scipy
     #   soundfile
     #   spandrel
@@ -147,15 +167,25 @@ numpy==1.26.4
     #   torchvision
     #   transformers
     # from https://pypi.org/simple
+nunchaku @ https://github.com/nunchaku-tech/nunchaku/releases/download/v1.0.0/nunchaku-1.0.0+torch2.6-cp312-cp312-win_amd64.whl
+    # via
+    #   --override assets/override.txt
+    #   -r assets/ComfyUI/requirements.txt
 packaging==24.2
     # via
+    #   accelerate
     #   huggingface-hub
     #   kornia
+    #   peft
     #   transformers
+    # from https://pypi.org/simple
+peft==0.17.1
+    # via nunchaku
     # from https://pypi.org/simple
 pillow==11.1.0
     # via
     #   -r assets/ComfyUI/requirements.txt
+    #   diffusers
     #   torchvision
     # from https://pypi.org/simple
 propcache==0.2.1
@@ -163,8 +193,14 @@ propcache==0.2.1
     #   aiohttp
     #   yarl
     # from https://pypi.org/simple
+protobuf==6.32.0
+    # via nunchaku
+    # from https://pypi.org/simple
 psutil==6.1.1
-    # via -r assets/ComfyUI/requirements.txt
+    # via
+    #   -r assets/ComfyUI/requirements.txt
+    #   accelerate
+    #   peft
     # from https://pypi.org/simple
 pycparser==2.22
     # via cffi
@@ -198,14 +234,19 @@ python-dotenv==1.1.0
 pyyaml==6.0.2
     # via
     #   -r assets/ComfyUI/requirements.txt
+    #   accelerate
     #   huggingface-hub
+    #   peft
     #   transformers
     # from https://pypi.org/simple
 regex==2024.11.6
-    # via transformers
+    # via
+    #   diffusers
+    #   transformers
     # from https://pypi.org/simple
 requests==2.32.3
     # via
+    #   diffusers
     #   huggingface-hub
     #   matrix-client
     #   pygithub
@@ -219,6 +260,9 @@ rich==13.9.4
 safetensors==0.5.2
     # via
     #   -r assets/ComfyUI/requirements.txt
+    #   accelerate
+    #   diffusers
+    #   peft
     #   spandrel
     #   transformers
     # from https://pypi.org/simple
@@ -228,7 +272,9 @@ scipy==1.15.1
     #   torchsde
     # from https://pypi.org/simple
 sentencepiece==0.2.0
-    # via -r assets/ComfyUI/requirements.txt
+    # via
+    #   -r assets/ComfyUI/requirements.txt
+    #   nunchaku
     # from https://pypi.org/simple
 setuptools==79.0.0
     # via torch
@@ -253,7 +299,7 @@ sqlalchemy==2.0.41
 sympy==1.13.3
     # via torch
     # from https://download.pytorch.org/whl/cu129
-tokenizers==0.21.0
+tokenizers==0.22.0
     # via
     #   -r assets/ComfyUI/requirements.txt
     #   transformers
@@ -265,7 +311,9 @@ torch==2.8.0+cu129
     # via
     #   --override assets/override.txt
     #   -r assets/ComfyUI/requirements.txt
+    #   accelerate
     #   kornia
+    #   peft
     #   spandrel
     #   torchaudio
     #   torchsde
@@ -291,15 +339,18 @@ tqdm==4.67.1
     # via
     #   -r assets/ComfyUI/requirements.txt
     #   huggingface-hub
+    #   peft
     #   transformers
     # from https://pypi.org/simple
 trampoline==0.1.2
     # via torchsde
     # from https://pypi.org/simple
-transformers==4.48.3
+transformers==4.56.1
     # via
     #   -r assets/ComfyUI/custom_nodes/ComfyUI-Manager/requirements.txt
     #   -r assets/ComfyUI/requirements.txt
+    #   nunchaku
+    #   peft
     # from https://pypi.org/simple
 typer==0.15.1
     # via -r assets/ComfyUI/custom_nodes/ComfyUI-Manager/requirements.txt
@@ -339,4 +390,7 @@ yarl==1.18.3
     # via
     #   -r assets/ComfyUI/requirements.txt
     #   aiohttp
+    # from https://pypi.org/simple
+zipp==3.23.0
+    # via importlib-metadata
     # from https://pypi.org/simple
